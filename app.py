@@ -23,118 +23,55 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
     :root {
         --cc-bg: #07111f;
-        --cc-panel: rgba(13, 30, 50, .88);
-        --cc-line: rgba(120, 180, 220, .19);
-        --cc-text: #eaf4ff;
-        --cc-muted: #9bb1c8;
-        --cc-blue: #65c8ff;
-        --cc-cyan: #69e4df;
-        --cc-violet: #9a8cff;
+        --cc-panel: rgba(13, 27, 46, .82);
+        --cc-panel-2: rgba(17, 36, 59, .72);
+        --cc-line: rgba(120, 170, 210, .16);
+        --cc-text: #e8f1fb;
+        --cc-muted: #91a5bc;
+        --cc-blue: #55b9ff;
+        --cc-cyan: #63e2e5;
     }
 
     html, body, [class*="css"] {
         font-family: 'DM Sans', sans-serif;
     }
 
-    /* Base background plus slow-moving colour fields */
     .stApp {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
         background:
-            radial-gradient(ellipse at 12% 4%, rgba(27, 104, 173, .20), transparent 35%),
-            radial-gradient(ellipse at 88% 18%, rgba(32, 166, 190, .13), transparent 32%),
-            radial-gradient(ellipse at 48% 92%, rgba(105, 91, 202, .10), transparent 34%),
+            radial-gradient(ellipse at 12% 4%, rgba(27, 104, 173, .17), transparent 34%),
+            radial-gradient(ellipse at 88% 18%, rgba(32, 166, 190, .10), transparent 31%),
             linear-gradient(145deg, #07111f 0%, #091729 48%, #07111f 100%);
-        background-size: 150% 150%;
-        animation: cc-background-drift 28s ease-in-out infinite alternate;
         color: var(--cc-text);
     }
 
-    .stApp::before,
-    .stApp::after {
-        content: "";
-        position: fixed;
-        inset: -32%;
-        z-index: 0;
-        pointer-events: none;
-        border-radius: 50%;
-        filter: blur(42px);
-        will-change: transform, opacity;
-    }
-
-    .stApp::before {
-        background:
-            radial-gradient(ellipse at 22% 33%, rgba(35, 143, 224, .18) 0%, transparent 36%),
-            radial-gradient(ellipse at 72% 58%, rgba(44, 205, 196, .14) 0%, transparent 35%),
-            radial-gradient(ellipse at 52% 18%, rgba(127, 104, 230, .10) 0%, transparent 31%);
-        animation: cc-wave-one 27s ease-in-out infinite alternate;
-    }
-
-    .stApp::after {
-        background:
-            radial-gradient(ellipse at 72% 28%, rgba(35, 178, 210, .14) 0%, transparent 34%),
-            radial-gradient(ellipse at 27% 73%, rgba(73, 111, 220, .15) 0%, transparent 38%);
-        animation: cc-wave-two 34s ease-in-out infinite alternate;
-        opacity: .82;
-    }
-
-    @keyframes cc-background-drift {
-        0% { background-position: 0% 35%; }
-        100% { background-position: 100% 65%; }
-    }
-
-    @keyframes cc-wave-one {
-        0%   { transform: translate3d(-4%, -2%, 0) scale(.94) rotate(0deg); }
-        50%  { transform: translate3d(3%, 3%, 0) scale(1.06) rotate(8deg); }
-        100% { transform: translate3d(7%, -3%, 0) scale(1.12) rotate(-5deg); }
-    }
-
-    @keyframes cc-wave-two {
-        0%   { transform: translate3d(5%, 4%, 0) scale(1.08) rotate(0deg); }
-        50%  { transform: translate3d(-4%, -2%, 0) scale(.96) rotate(-9deg); }
-        100% { transform: translate3d(-7%, 3%, 0) scale(1.10) rotate(6deg); }
-    }
-
     [data-testid="stHeader"] {
-        background: rgba(7, 17, 31, .60);
-        backdrop-filter: blur(14px);
-        position: relative;
-        z-index: 2;
-    }
-
-    [data-testid="stMain"] {
-        position: relative;
-        z-index: 1;
+        background: rgba(7, 17, 31, .72);
     }
 
     [data-testid="stMain"] .block-container {
-        max-width: 1480px;
-        padding-top: 2rem;
+        max-width: 1450px;
+        padding-top: 2.1rem;
         padding-bottom: 4rem;
     }
 
     h1, h2, h3, h4 {
-        font-family: 'Manrope', 'Space Grotesk', sans-serif !important;
-        color: #eff7ff !important;
-        letter-spacing: -.035em;
-        font-weight: 750 !important;
+        font-family: 'Space Grotesk', sans-serif !important;
+        color: #edf6ff !important;
+        letter-spacing: -.025em;
     }
 
-    h1 { letter-spacing: -.045em !important; }
-
     p, label, li, .stMarkdown {
-        color: #d7e5f3;
+        color: #d5e2f0;
     }
 
     .cc-eyebrow {
-        color: #83d4ff;
-        font-size: .70rem;
-        font-weight: 800;
+        color: #75caff;
+        font-size: .72rem;
+        font-weight: 700;
         letter-spacing: .19em;
         text-transform: uppercase;
     }
@@ -142,31 +79,25 @@ st.markdown(
     .cc-hero {
         position: relative;
         overflow: hidden;
-        padding: 2.25rem 2.3rem 2rem;
-        border: 1px solid rgba(100, 190, 240, .24);
-        border-radius: 25px;
+        padding: 2.15rem 2.2rem 1.9rem;
+        border: 1px solid rgba(100, 178, 232, .18);
+        border-radius: 24px;
         background:
-            linear-gradient(115deg, rgba(18, 48, 78, .94), rgba(10, 27, 47, .91) 58%, rgba(12, 39, 57, .88));
-        box-shadow: 0 22px 70px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255,255,255,.05);
-        margin-bottom: 1.6rem;
+            linear-gradient(115deg, rgba(18, 48, 78, .92), rgba(10, 27, 47, .88) 58%, rgba(12, 39, 57, .82));
+        box-shadow: 0 22px 70px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.04);
+        margin-bottom: 1.55rem;
     }
 
     .cc-hero:after {
         content: "";
         position: absolute;
-        width: 390px;
-        height: 390px;
-        right: -100px;
-        top: -190px;
+        width: 340px;
+        height: 340px;
+        right: -90px;
+        top: -170px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(65, 177, 255, .22), rgba(87, 220, 218, .06) 42%, transparent 70%);
+        background: radial-gradient(circle, rgba(65, 177, 255, .18), transparent 68%);
         pointer-events: none;
-        animation: cc-hero-orbit 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes cc-hero-orbit {
-        from { transform: translate3d(0, 0, 0) scale(.92); opacity: .65; }
-        to   { transform: translate3d(-30px, 24px, 0) scale(1.12); opacity: 1; }
     }
 
     .cc-brand {
@@ -174,71 +105,62 @@ st.markdown(
         align-items: center;
         gap: 13px;
         margin-bottom: 1.25rem;
-        position: relative;
-        z-index: 1;
     }
 
     .cc-brand-mark {
-        width: 44px;
-        height: 44px;
+        width: 42px;
+        height: 42px;
         display: grid;
         place-items: center;
-        border-radius: 14px;
-        color: #a7edff;
-        font-size: 1.4rem;
-        background: linear-gradient(145deg, rgba(56, 149, 218, .28), rgba(34, 88, 128, .14));
-        border: 1px solid rgba(107, 203, 255, .38);
-        box-shadow: 0 0 28px rgba(57, 174, 255, .16);
+        border-radius: 13px;
+        color: #9ceaff;
+        font-size: 1.35rem;
+        background: linear-gradient(145deg, rgba(56, 149, 218, .25), rgba(34, 88, 128, .12));
+        border: 1px solid rgba(107, 203, 255, .3);
+        box-shadow: 0 0 25px rgba(57, 174, 255, .12);
     }
 
     .cc-brand-name {
-        font: 800 .92rem 'Space Grotesk', sans-serif;
-        letter-spacing: .17em;
-        color: #e4f3ff;
+        font: 700 .94rem 'Space Grotesk', sans-serif;
+        letter-spacing: .16em;
+        color: #dceeff;
     }
 
     .cc-brand-caption {
-        color: #91abc4;
-        font-size: .67rem;
-        letter-spacing: .13em;
-        margin-top: 3px;
+        color: #8fa9c3;
+        font-size: .68rem;
+        letter-spacing: .12em;
+        margin-top: 2px;
     }
 
     .cc-hero h1 {
-        font-size: clamp(2.15rem, 4.4vw, 3.55rem) !important;
-        margin: 0 0 .55rem 0 !important;
-        line-height: 1.07;
-        position: relative;
-        z-index: 1;
+        font-size: clamp(2rem, 4vw, 3.35rem) !important;
+        margin: 0 0 .45rem 0 !important;
+        line-height: 1.08;
     }
 
     .cc-hero-copy {
-        max-width: 790px;
-        color: #b3c8dc;
+        max-width: 760px;
+        color: #a9bfd4;
         font-size: 1rem;
-        line-height: 1.75;
-        position: relative;
-        z-index: 1;
+        line-height: 1.7;
     }
 
     .cc-chip-row {
         display: flex;
         gap: 9px;
         flex-wrap: wrap;
-        margin-top: 1.25rem;
-        position: relative;
-        z-index: 1;
+        margin-top: 1.2rem;
     }
 
     .cc-chip {
-        border: 1px solid rgba(112, 188, 239, .23);
-        background: rgba(49, 112, 158, .15);
+        border: 1px solid rgba(112, 188, 239, .2);
+        background: rgba(49, 112, 158, .13);
         border-radius: 999px;
-        padding: 6px 12px;
-        color: #c5e4fa;
+        padding: 6px 11px;
+        color: #b9dcf5;
         font-size: .72rem;
-        letter-spacing: .025em;
-        backdrop-filter: blur(8px);
+        letter-spacing: .03em;
     }
 
     .cc-panel {
@@ -246,25 +168,24 @@ st.markdown(
         isolation: isolate;
         border-radius: 18px;
         padding: 1.25rem 1.3rem;
-        background: linear-gradient(145deg, rgba(17, 37, 60, .94), rgba(10, 25, 43, .97));
-        border: 1px solid rgba(111, 166, 207, .18);
-        box-shadow: 0 15px 40px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.03);
+        background: linear-gradient(145deg, rgba(17, 37, 60, .93), rgba(10, 25, 43, .96));
+        border: 1px solid rgba(111, 166, 207, .15);
+        box-shadow: 0 15px 40px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.025);
         margin-bottom: 1rem;
     }
 
-    /* A slightly thicker rotating multicolour border */
     .cc-glow-panel {
-        border: 3px solid transparent;
+        border: 1px solid transparent;
         background:
-            linear-gradient(145deg, rgba(17, 37, 60, .98), rgba(10, 25, 43, .99)) padding-box,
+            linear-gradient(145deg, rgba(17, 37, 60, .97), rgba(10, 25, 43, .98)) padding-box,
             conic-gradient(from var(--angle, 0deg),
-                rgba(37, 100, 161, .42),
-                rgba(71, 190, 255, 1),
-                rgba(142, 126, 255, .70),
-                rgba(90, 224, 229, 1),
-                rgba(37, 100, 161, .42)) border-box;
-        animation: cc-border-turn 13s linear infinite;
-        box-shadow: 0 0 30px rgba(39, 150, 220, .12), 0 18px 45px rgba(0,0,0,.18);
+                rgba(37, 100, 161, .28),
+                rgba(71, 190, 255, .92),
+                rgba(42, 114, 174, .22),
+                rgba(90, 224, 229, .72),
+                rgba(37, 100, 161, .28)) border-box;
+        animation: cc-border-turn 16s linear infinite;
+        box-shadow: 0 0 24px rgba(39, 150, 220, .07), 0 18px 45px rgba(0,0,0,.16);
     }
 
     @property --angle {
@@ -281,79 +202,65 @@ st.markdown(
         display: flex;
         align-items: center;
         gap: 10px;
-        margin: .25rem 0 1rem;
+        margin: .2rem 0 1rem;
     }
 
     .cc-section-num {
-        color: #76d0ff;
-        font: 700 .74rem 'Space Grotesk', sans-serif;
-        letter-spacing: .13em;
+        color: #6ccaff;
+        font: 600 .76rem 'Space Grotesk', sans-serif;
+        letter-spacing: .12em;
     }
 
     .cc-section-title {
-        color: #eff7ff;
-        font: 700 1.2rem 'Manrope', sans-serif;
+        color: #e9f4ff;
+        font: 600 1.2rem 'Space Grotesk', sans-serif;
     }
 
     .cc-section-sub {
-        color: #9ab1c8;
-        font-size: .84rem;
+        color: #8da5bd;
+        font-size: .83rem;
         margin: .2rem 0 1rem;
-        line-height: 1.6;
     }
 
     .stTextArea textarea {
-        background: rgba(5, 17, 31, .80) !important;
-        color: #eaf4ff !important;
-        border: 1px solid rgba(112, 166, 207, .23) !important;
-        border-radius: 13px !important;
-        line-height: 1.65 !important;
-        font-family: 'DM Sans', sans-serif !important;
+        background: rgba(5, 17, 31, .72) !important;
+        color: #e5f1fc !important;
+        border: 1px solid rgba(112, 166, 207, .2) !important;
+        border-radius: 12px !important;
+        line-height: 1.6 !important;
     }
 
     .stTextArea textarea:focus {
-        border-color: rgba(80, 190, 255, .78) !important;
-        box-shadow: 0 0 0 1px rgba(80, 190, 255, .27), 0 0 24px rgba(57, 160, 226, .12) !important;
+        border-color: rgba(80, 190, 255, .72) !important;
+        box-shadow: 0 0 0 1px rgba(80, 190, 255, .24), 0 0 22px rgba(57, 160, 226, .10) !important;
     }
 
     .stTextArea label, .stTextInput label {
-        color: #bfd2e4 !important;
+        color: #b9cde0 !important;
         font-weight: 600 !important;
     }
 
     .stButton > button {
-        min-height: 3.2rem;
+        min-height: 3.15rem;
         border-radius: 12px !important;
-        border: 1px solid rgba(116, 211, 255, .52) !important;
+        border: 1px solid rgba(116, 211, 255, .46) !important;
         color: #f4fbff !important;
         font-weight: 700 !important;
         letter-spacing: .025em;
         background: linear-gradient(105deg, #1766a4, #168db4 55%, #1766a4) !important;
-        box-shadow: 0 8px 28px rgba(22, 133, 194, .22), inset 0 1px 0 rgba(255,255,255,.17);
+        box-shadow: 0 8px 28px rgba(22, 133, 194, .2), inset 0 1px 0 rgba(255,255,255,.16);
         transition: all .25s ease !important;
     }
 
     .stButton > button:hover {
         transform: translateY(-1px);
-        border-color: rgba(144, 230, 255, .85) !important;
-        box-shadow: 0 10px 32px rgba(35, 164, 220, .34), 0 0 22px rgba(54, 183, 239, .17);
-    }
-
-    /* The action row receives the same animated colour treatment */
-    [data-testid="stHorizontalBlock"]:has(.stButton) {
-        border: 3px solid transparent;
-        border-radius: 19px;
-        padding: 1rem 1.1rem;
-        background:
-            linear-gradient(145deg, rgba(17, 37, 60, .97), rgba(10, 25, 43, .98)) padding-box,
-            conic-gradient(from var(--angle, 0deg), rgba(37, 100, 161, .42), rgba(71, 190, 255, 1), rgba(142, 126, 255, .70), rgba(90, 224, 229, 1), rgba(37, 100, 161, .42)) border-box;
-        animation: cc-border-turn 13s linear infinite;
-        box-shadow: 0 0 26px rgba(39, 150, 220, .10), 0 16px 38px rgba(0,0,0,.15);
+        border-color: rgba(144, 230, 255, .8) !important;
+        box-shadow: 0 10px 32px rgba(35, 164, 220, .32), 0 0 22px rgba(54, 183, 239, .16);
     }
 
     [data-testid="stMetric"] {
-        background: rgba(16, 39, 63, .76);
-        border: 1px solid rgba(108, 167, 211, .18);
+        background: rgba(16, 39, 63, .72);
+        border: 1px solid rgba(108, 167, 211, .16);
         border-radius: 14px;
         padding: 14px 16px;
     }
@@ -362,8 +269,8 @@ st.markdown(
     [data-testid="stMetricValue"] { color: #e9f6ff !important; }
 
     [data-testid="stExpander"] {
-        background: rgba(13, 29, 48, .78);
-        border: 1px solid rgba(112, 166, 207, .18);
+        background: rgba(13, 29, 48, .74);
+        border: 1px solid rgba(112, 166, 207, .16);
         border-radius: 13px;
         margin-bottom: .55rem;
     }
@@ -373,14 +280,9 @@ st.markdown(
         font-weight: 600;
     }
 
-    [data-testid="stProgress"] > div > div {
-        background: linear-gradient(90deg, #287fc1, #57c9f5, #69e4df) !important;
-        border-radius: 999px;
-    }
-
     .cc-dimension-card {
-        border: 1px solid rgba(105, 164, 207, .18);
-        background: linear-gradient(145deg, rgba(16, 37, 60, .89), rgba(10, 25, 43, .91));
+        border: 1px solid rgba(105, 164, 207, .16);
+        background: linear-gradient(145deg, rgba(16, 37, 60, .86), rgba(10, 25, 43, .88));
         border-radius: 15px;
         padding: 1rem 1.1rem;
         min-height: 125px;
@@ -389,14 +291,14 @@ st.markdown(
 
     .cc-dim-index {
         color: #68c7ff;
-        font: 700 .72rem 'Space Grotesk', sans-serif;
+        font: 600 .72rem 'Space Grotesk', sans-serif;
         letter-spacing: .14em;
     }
 
     .cc-dim-name {
         color: #e7f2fc;
-        font-weight: 700;
-        font-size: .93rem;
+        font-weight: 600;
+        font-size: .92rem;
         margin: .35rem 0 .65rem;
         min-height: 2.5em;
     }
@@ -417,40 +319,32 @@ st.markdown(
 
     .cc-callout {
         border-left: 2px solid #4ebaff;
-        background: rgba(42, 118, 168, .10);
+        background: rgba(42, 118, 168, .09);
         padding: .75rem .9rem;
         border-radius: 0 10px 10px 0;
-        color: #c5d9ea;
-        line-height: 1.7;
+        color: #bfd4e7;
+        line-height: 1.65;
         margin: .45rem 0 .8rem;
     }
 
+    .cc-small-label {
+        color: #80a2bf;
+        font-size: .7rem;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+    }
+
     .cc-footer {
-        color: #7891aa;
+        color: #6f879f;
         text-align: center;
         font-size: .75rem;
-        letter-spacing: .05em;
+        letter-spacing: .04em;
         padding: 2rem 0 .5rem;
     }
 
-    [data-testid="stVerticalBlockBorderWrapper"] {
-        background: rgba(13, 29, 48, .60);
-        border-color: rgba(112, 166, 207, .18) !important;
-        border-radius: 15px !important;
-    }
-
-    @media (max-width: 800px) {
-        [data-testid="stMain"] .block-container { padding: 1.1rem 1rem 3rem; }
-        .cc-hero { padding: 1.6rem 1.35rem; }
-        .cc-hero h1 { font-size: 2.15rem !important; }
-        [data-testid="stHorizontalBlock"]:has(.stButton) { padding: .8rem; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-        .stApp, .stApp::before, .stApp::after, .cc-hero:after,
-        .cc-glow-panel, [data-testid="stHorizontalBlock"]:has(.stButton) {
-            animation: none !important;
-        }
+        .cc-glow-panel { animation: none; }
         .stButton > button { transition: none !important; }
     }
     </style>
@@ -479,7 +373,7 @@ STATUS_SCORES = {
 
 
 def safe_text(value):
-    """Escape model-generated text before inserting it into custom HTML."""
+    """Escape text before placing model-generated content in HTML."""
     if value is None:
         return ""
     return html.escape(str(value)).replace("\n", "<br>")
@@ -526,8 +420,6 @@ def render_items(items, empty_message="No information provided."):
 
 
 def score_for_dimension(dimension):
-    if not isinstance(dimension, dict):
-        return 0
     status = dimension.get("status", "not_assessable")
     return STATUS_SCORES.get(status, 0)
 
@@ -553,7 +445,7 @@ def make_radar_svg(dimensions):
 
     rings = []
     for level in (25, 50, 75, 100):
-        pts = [point(level, angle) for angle in angles]
+        pts = [point(level, a) for a in angles]
         point_string = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         rings.append(
             f'<polygon points="{point_string}" fill="none" '
@@ -568,7 +460,7 @@ def make_radar_svg(dimensions):
             f'stroke="rgba(145,180,210,.22)" stroke-width="1"/>'
         )
 
-    value_points = [point(value, angle) for value, angle in zip(values, angles)]
+    value_points = [point(v, a) for v, a in zip(values, angles)]
     value_string = " ".join(f"{x:.1f},{y:.1f}" for x, y in value_points)
     dots = "".join(
         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.8" fill="#75d7ff" '
@@ -616,8 +508,6 @@ def make_status_ring(dimensions):
         "not_assessable": 0,
     }
     for dimension in dimensions:
-        if not isinstance(dimension, dict):
-            continue
         status = dimension.get("status", "not_assessable")
         if status not in counts:
             status = "not_assessable"
@@ -663,8 +553,6 @@ def render_legend(dimensions):
         "not_assessable": 0,
     }
     for dimension in dimensions:
-        if not isinstance(dimension, dict):
-            continue
         status = dimension.get("status", "not_assessable")
         if status not in counts:
             status = "not_assessable"
@@ -692,10 +580,6 @@ def render_legend(dimensions):
 
 
 def render_dimension_detail(dimension, index):
-    if not isinstance(dimension, dict):
-        st.warning(f"Dimension {index + 1} has an unexpected data format.")
-        return
-
     name = dimension.get("name", f"Dimension {index + 1}")
     status = dimension.get("status", "not_assessable")
 
@@ -845,6 +729,7 @@ with draft_col:
     )
     st.caption("Your draft is assessed against the requirements you provide above.")
 
+st.markdown('<div class="cc-panel cc-glow-panel">', unsafe_allow_html=True)
 button_col, note_col = st.columns([1, 2], vertical_alignment="center")
 with button_col:
     analyse_button = st.button(
@@ -854,47 +739,29 @@ with button_col:
     )
 with note_col:
     st.markdown(
-        '<div style="color:#a7bfd4;font-size:.84rem;line-height:1.65">'
+        '<div style="color:#9bb4ca;font-size:.84rem;line-height:1.6">'
         'The agent checks measurable requirements with Python tools and evaluates '
         'academic qualities using its language model. Results distinguish verified '
         'checks from model-based judgement.</div>',
         unsafe_allow_html=True,
     )
+st.markdown("</div>", unsafe_allow_html=True)
 
 
 # ============================================================
-# 6. Agent execution with live progress
+# 6. Agent execution
 # ============================================================
 
 if analyse_button:
     if not brief.strip() or not draft.strip():
         st.warning("Please provide both the Assignment Brief and your Draft.")
     else:
-        # Avoid displaying an old report if this new analysis fails.
-        st.session_state.pop("analysis_report", None)
-        st.session_state.pop("analysis_logs", None)
-
         try:
-            with st.status(
-                "Coursework Compass is analysing your work...",
-                expanded=True,
-            ) as status_box:
-                progress_bar = st.progress(0)
-                progress_text = st.empty()
-
-                def update_progress(percent, message):
-                    """Receive progress events emitted by the backend Agent."""
-                    safe_percent = max(0, min(int(percent), 100))
-                    progress_bar.progress(safe_percent)
-                    progress_text.markdown(
-                        f"**{safe_percent}%**  ·  {message}"
-                    )
-
-                result = analyse_assignment(
-                    brief=brief,
-                    draft=draft,
-                    progress_callback=update_progress,
-                )
+            with st.status("Coursework Compass is analysing your work...", expanded=True) as status_box:
+                st.write("Reading assignment requirements")
+                st.write("Checking measurable submission criteria")
+                st.write("Reviewing academic writing dimensions")
+                result = analyse_assignment(brief=brief, draft=draft)
 
                 if result.get("status") == "completed":
                     st.session_state["analysis_report"] = result["final_answer"]
@@ -905,26 +772,17 @@ if analyse_button:
                         expanded=False,
                     )
                 else:
-                    error_message = result.get(
-                        "error",
-                        result.get("final_answer", "The Agent could not complete the analysis."),
-                    )
                     status_box.update(
                         label="Analysis could not be completed",
                         state="error",
                         expanded=True,
                     )
-                    st.error(str(error_message))
-
-                    if result.get("error_context"):
-                        with st.expander("Technical error context"):
-                            st.code(result["error_context"])
+                    st.error(result.get("error", "Unknown error."))
                     if result.get("raw_answer"):
                         with st.expander("View raw model response"):
                             st.text(result["raw_answer"])
-
         except Exception as error:
-            st.error("An unexpected error occurred while analysing your coursework.")
+            st.error("An unexpected error occurred.")
             st.exception(error)
 
 
@@ -949,38 +807,35 @@ if "analysis_report" in st.session_state:
     )
     st.title(report.get("title", "Six-Dimensional Analysis"))
 
-    with st.container(border=True):
-        st.markdown('<div class="cc-eyebrow">EXECUTIVE OVERVIEW</div>', unsafe_allow_html=True)
-        st.markdown(
-            f'<div style="font-size:1.02rem;line-height:1.8;color:#d3e3f1">'
-            f'{safe_text(report.get("overall_assessment", "No overall assessment available."))}</div>',
-            unsafe_allow_html=True,
-        )
+    st.markdown('<div class="cc-panel">', unsafe_allow_html=True)
+    st.markdown('<div class="cc-eyebrow">EXECUTIVE OVERVIEW</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div style="font-size:1.02rem;line-height:1.8;color:#d3e3f1">'
+        f'{safe_text(report.get("overall_assessment", "No overall assessment available."))}</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown("</div>", unsafe_allow_html=True)
 
     if len(dimensions) != 6:
-        st.warning(
-            "The report does not contain exactly six dimensions. "
-            "Visual indicators reflect the dimensions returned."
-        )
+        st.warning("The report does not contain exactly six dimensions. Visual indicators reflect the dimensions returned.")
 
     radar_col, ring_col = st.columns([1.35, 0.85], gap="large")
 
     with radar_col:
-        with st.container(border=True):
-            st.markdown('<div class="cc-eyebrow">PROFILE / SIX DIMENSIONS</div>', unsafe_allow_html=True)
-            st.markdown("### Academic performance profile")
-            st.markdown(make_radar_svg(dimensions), unsafe_allow_html=True)
-            st.caption(
-                "Indicative status index derived from the Agent's categorical assessments; "
-                "not a measured academic grade."
-            )
+        st.markdown('<div class="cc-panel">', unsafe_allow_html=True)
+        st.markdown('<div class="cc-eyebrow">PROFILE / SIX DIMENSIONS</div>', unsafe_allow_html=True)
+        st.markdown("### Academic performance profile")
+        st.markdown(make_radar_svg(dimensions), unsafe_allow_html=True)
+        st.caption("Indicative status index derived from the Agent's categorical assessments; not a measured academic grade.")
+        st.markdown("</div>", unsafe_allow_html=True)
 
     with ring_col:
-        with st.container(border=True):
-            st.markdown('<div class="cc-eyebrow">DISTRIBUTION / STATUS</div>', unsafe_allow_html=True)
-            st.markdown("### Assessment overview")
-            st.markdown(make_status_ring(dimensions), unsafe_allow_html=True)
-            render_legend(dimensions)
+        st.markdown('<div class="cc-panel">', unsafe_allow_html=True)
+        st.markdown('<div class="cc-eyebrow">DISTRIBUTION / STATUS</div>', unsafe_allow_html=True)
+        st.markdown("### Assessment overview")
+        st.markdown(make_status_ring(dimensions), unsafe_allow_html=True)
+        render_legend(dimensions)
+        st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown("### Dimension-by-dimension review")
     st.markdown(
@@ -989,10 +844,6 @@ if "analysis_report" in st.session_state:
     )
 
     for index, dimension in enumerate(dimensions):
-        if not isinstance(dimension, dict):
-            st.warning(f"Dimension {index + 1} has an unexpected data format.")
-            continue
-
         name = dimension.get("name", f"Dimension {index + 1}")
         status = dimension.get("status", "not_assessable")
         score = score_for_dimension(dimension)
@@ -1049,11 +900,11 @@ else:
     st.markdown(
         """
         <div style="margin-top:2rem;padding:1.2rem 1.4rem;border-radius:15px;
-                    border:1px solid rgba(108,166,207,.16);
-                    background:rgba(13,29,48,.56);text-align:center">
-          <div style="color:#83d4ff;font:700 .72rem 'Space Grotesk',sans-serif;
+                    border:1px solid rgba(108,166,207,.13);
+                    background:rgba(13,29,48,.48);text-align:center">
+          <div style="color:#75caff;font:600 .72rem 'Space Grotesk',sans-serif;
                       letter-spacing:.16em">READY WHEN YOU ARE</div>
-          <div style="color:#a7bfd4;font-size:.88rem;margin-top:7px">
+          <div style="color:#9db2c7;font-size:.88rem;margin-top:7px">
             Your six-dimensional assessment will appear here after analysis.
           </div>
         </div>
