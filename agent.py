@@ -106,7 +106,18 @@ MAX_TOOL_ROUNDS = 5
 
 
 # 4. Main Agent function
-def analyse_assignment(brief: str, draft: str) -> dict:
+def analyse_assignment(
+    brief: str,
+    draft: str,
+    progress_callback=None
+) -> dict:
+
+    # Report progress to the frontend
+    def report_progress(percent: int, message: str) -> None:
+        if progress_callback is not None:
+            progress_callback(percent, message)
+
+    report_progress(5, "Validating your inputs...")
 
     # Validate user input
     if not isinstance(brief, str) or not brief.strip():
@@ -114,6 +125,8 @@ def analyse_assignment(brief: str, draft: str) -> dict:
 
     if not isinstance(draft, str) or not draft.strip():
         raise ValueError("Student draft cannot be empty.")
+
+    report_progress(12, "Input validation completed. Loading API configuration...")
 
     # Load API configuration
     load_dotenv()
@@ -128,6 +141,8 @@ def analyse_assignment(brief: str, draft: str) -> dict:
         api_key=api_key,
         base_url="https://api.deepseek.com"
     )
+
+    report_progress(22, "Connected to DeepSeek. Preparing analysis...")
 
     # Prepare conversation
     messages = [
@@ -158,7 +173,17 @@ and generate a final submission readiness report.
 
     # 5. Start the Agent loop
     for round_number in range(1, MAX_TOOL_ROUNDS + 1):
+                # Report the current analysis round
+        round_progress = min(
+            35 + (round_number - 1) * 10,
+            70
+        )
 
+        report_progress(
+            round_progress,
+            f"AI analysis in progress — round {round_number}/{MAX_TOOL_ROUNDS}"
+        )
+        
         response = client.chat.completions.create(
             model="deepseek-flash",
             messages=messages,
@@ -172,11 +197,23 @@ and generate a final submission readiness report.
         )
 
         assistant_message = response.choices[0].message
+                # Report the current processing stage
+        if assistant_message.tool_calls:
+            report_progress(
+                min(round_progress + 8, 78),
+                f"Preparing {len(assistant_message.tool_calls)} analysis tool(s)..."
+            )
+        else:
+            report_progress(
+                88,
+                "Preparing the final six-dimensional assessment..."
+            )
 
         # 6. Check whether the model requested tools
               # 6. Check whether the model requested tools
         
         # 6. Check whether the model requested tools
+        
         if not assistant_message.tool_calls:
 
             try:
@@ -221,22 +258,41 @@ and generate a final submission readiness report.
 
                 dimensions = final_result.get("dimensions")
 
-                if (
-                    not isinstance(dimensions, list)
-                    or any(
-                        not isinstance(item, dict)
-                        for item in dimensions
+                if not isinstance(dimensions, list):
+                    raise ValueError(
+                        f"Dimensions must be a list. "
+                        f"Received type: {type(dimensions).__name__}"
                     )
-                    or [
-                        item.get("name")
-                        for item in dimensions
-                    ] != expected_dimensions
+
+                if len(dimensions) != 6:
+                    raise ValueError(
+                        f"Expected 6 dimensions, but received {len(dimensions)}."
+                    )
+
+                if any(
+                    not isinstance(item, dict)
+                    for item in dimensions
                 ):
                     raise ValueError(
-                        "The six assessment dimensions are invalid."
+                        "Every assessment dimension must be a dictionary."
+                    )
+
+                received_dimensions = [
+                    item.get("name") for item in dimensions
+                ]
+
+                if received_dimensions != expected_dimensions:
+                    raise ValueError(
+                        "The six assessment dimensions are invalid.\n"
+                        f"Expected: {expected_dimensions}\n"
+                        f"Received: {received_dimensions}"
                     )
 
                 # Return the validated result
+                report_progress(
+                    100,
+                    "Coursework analysis completed successfully."
+                )
                 return {
                     "status": "completed",
                     "final_answer": final_result,
@@ -244,14 +300,35 @@ and generate a final submission readiness report.
                     "rounds": round_number
                 }
 
-            except (json.JSONDecodeError, ValueError) as e:
+            except json.JSONDecodeError as e:
+
+                raw_answer = assistant_message.content or ""
+
+                start = max(0, e.pos - 150)
+                end = min(len(raw_answer), e.pos + 150)
+
+                error_context = raw_answer[start:end]
+
                 return {
                     "status": "error",
-                    "error": str(e),
-                    "raw_answer": assistant_message.content or "",
+                    "error": e.msg,
+                    "error_position": e.pos,
+                    "error_line": e.lineno,
+                    "error_column": e.colno,
+                    "error_context": error_context,
                     "tool_logs": tool_logs,
                     "rounds": round_number
                 }
+
+            except ValueError as e:
+
+                return {
+                    "status": "error",
+                    "error": str(e),
+                    "tool_logs": tool_logs,
+                    "rounds": round_number
+                }
+
 
         # Save the assistant tool-call message
         messages.append(
@@ -259,11 +336,45 @@ and generate a final submission readiness report.
         )
 
 
-        # 7. Execute requested Python tools
-        for call in assistant_message.tool_calls:
+                # 7. Execute requested Python tools
+        total_tool_calls = len(assistant_message.tool_calls)
+
+        for call_index, call in enumerate(
+            assistant_message.tool_calls,
+            start=1
+        ):
 
             tool_name = call.function.name
 
+            # Calculate the current tool progress
+            tool_progress = min(
+                round_progress + 8 + int(
+                    10 * call_index / total_tool_calls
+                ),
+                78
+            )
+
+            # Display a readable tool name
+            tool_labels = {
+                "validate_evidence": "Validating assignment evidence",
+                "check_word_limit": "Checking word count",
+                "check_submission_readiness": "Checking submission readiness",
+                "check_citation_consistency": "Checking citation consistency"
+            }
+
+            tool_label = tool_labels.get(
+                tool_name,
+                "Executing analysis tool"
+            )
+
+            report_progress(
+                tool_progress,
+                f"{tool_label} ({call_index}/{total_tool_calls})..."
+            )
+
+               # Execute the requested Python tool
+            arguments = {}
+            
             try:
                 if tool_name not in TOOL_FUNCTIONS:
                     raise ValueError(
